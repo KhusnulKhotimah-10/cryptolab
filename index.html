@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CryptoLab - Simulasi Enkripsi & Dekripsi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 1. Header -->
+    <header>
+      <h1>CryptoLab</h1>
+      <p>Website Simulasi Enkripsi dan Dekripsi Algoritma Kriptografi</p>
+    </header>
+
+    <main class="grid-layout">
+      <!-- Kolom Kiri: Input, Operasi & Informasi Algoritma -->
+      <div class="col-left">
+        <section class="card">
+          <h2>Panel Input</h2>
+
+          <div class="preset-bar">
+            <span>Contoh cepat:</span>
+            <button type="button" class="btn-chip" onclick="isiContoh('caesar')">Caesar (HALO)</button>
+            <button type="button" class="btn-chip" onclick="isiContoh('vigenere')">Vigenère (ATTACK)</button>
+          </div>
+
+          <div class="form-group">
+            <label for="pesan">Masukkan Pesan (Plaintext / Ciphertext):</label>
+            <textarea id="pesan" rows="3" placeholder="Contoh: HALO atau ATTACK"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="algoritma">Pilih Algoritma:</label>
+            <select id="algoritma" onchange="ubahInputKunci()">
+              <option value="caesar">Caesar Cipher</option>
+              <option value="vigenere">Vigenère Cipher</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="group-caesar">
+            <label for="shift">Nilai Pergeseran (Shift / Angka):</label>
+            <input type="number" id="shift" placeholder="Contoh: 3" value="3">
+          </div>
+
+          <div class="form-group hidden" id="group-vigenere">
+            <label for="key-vigenere">Kata Kunci (Huruf):</label>
+            <input type="text" id="key-vigenere" placeholder="Contoh: LEMON">
+          </div>
+
+          <p id="error-msg" class="error-text"></p>
+
+          <!-- Panel Operasi -->
+          <div class="button-group">
+            <button type="button" class="btn btn-primary" onclick="prosesKriptografi('enkripsi')">Enkripsi</button>
+            <button type="button" class="btn btn-secondary" onclick="prosesKriptografi('dekripsi')">Dekripsi</button>
+            <button type="button" class="btn btn-danger" onclick="resetForm()">Reset</button>
+          </div>
+        </section>
+
+        <!-- Informasi Algoritma -->
+        <section class="card info-card">
+          <h2>Informasi Algoritma</h2>
+          <div id="info-algoritma">
+            <p><strong>Caesar Cipher:</strong> Menggeser setiap huruf (A=0..Z=25) dengan rumus <code>(P + k) mod 26</code> untuk enkripsi dan <code>(C - k) mod 26</code> untuk dekripsi.</p>
+          </div>
+          <small class="disclaimer">*Catatan: Algoritma klasik ini hanya untuk media pembelajaran, bukan untuk mengamankan data sensitif secara nyata.</small>
+        </section>
+      </div>
+
+      <!-- Kolom Kanan: Panel Hasil & Rincian Langkah -->
+      <div class="col-right">
+        <section class="card">
+          <h2>Panel Hasil</h2>
+          <div class="result-box">
+            <p id="hasil">Hasil pemrosesan akan muncul di sini...</p>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="btn btn-outline" onclick="salinHasil()">Salin Hasil</button>
+            <button type="button" class="btn btn-outline" onclick="unduhHasil()">Unduh .TXT</button>
+            <span id="copy-status" class="copy-status"></span>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Rincian Langkah Proses</h2>
+          <div id="langkah-proses" class="steps-box">
+            <p class="muted">Jalankan Enkripsi atau Dekripsi untuk melihat perhitungan tiap huruf.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

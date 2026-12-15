@@ -1,0 +1,233 @@
+/* =========================================
+   PENGATURAN WARNA TEMA HIJAU SAGE
+   ========================================= */
+:root {
+  --bg-halaman: #e8ece3;        /* Latar belakang sage sangat lembut */
+  --teks-utama: #2d3326;        /* Teks utama hijau arang gelap */
+  --warna-utama-gelap: #556544;  /* Header & judul kartu sage tua */
+  --warna-utama-terang: #768c5e; /* Tombol Enkripsi & aksen sage */
+  --warna-dekripsi: #647157;    /* Tombol Dekripsi sage keabu-abuan */
+  --warna-reset: #6b7280;       /* Tombol Reset abu netral */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--bg-halaman);
+  color: var(--teks-utama);
+  line-height: 1.6;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 24px;
+  padding: 22px;
+  background: linear-gradient(135deg, var(--warna-utama-gelap), var(--warna-utama-terang));
+  color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(85, 101, 68, 0.2);
+}
+
+header h1 {
+  font-size: 2rem;
+  margin-bottom: 4px;
+}
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 820px) {
+  .grid-layout {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(85, 101, 68, 0.08);
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  font-size: 1.15rem;
+  margin-bottom: 14px;
+  color: var(--warna-utama-gelap);
+  border-bottom: 2px solid #d5ddcd;
+  padding-bottom: 6px;
+}
+
+.preset-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 0.88rem;
+  color: #525c47;
+}
+
+.btn-chip {
+  background-color: #e8ece3;
+  color: var(--warna-utama-gelap);
+  border: 1px solid #c2ceb6;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-chip:hover {
+  background-color: #d5ddcd;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+textarea, select, input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #c2ceb6;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: var(--teks-utama);
+}
+
+textarea:focus, select:focus, input:focus {
+  outline: none;
+  border-color: var(--warna-utama-terang);
+}
+
+.hidden {
+  display: none;
+}
+
+.error-text {
+  color: #dc2626;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  min-height: 20px;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn-primary {
+  background-color: var(--warna-utama-terang);
+  color: white;
+}
+
+.btn-secondary {
+  background-color: var(--warna-dekripsi);
+  color: white;
+}
+
+.btn-danger {
+  background-color: var(--warna-reset);
+  color: white;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1px solid var(--warna-utama-terang);
+  color: var(--warna-utama-gelap);
+}
+
+.btn-outline:hover {
+  background-color: #e8ece3;
+}
+
+.result-box {
+  background-color: #f4f7f1;
+  border: 1px dashed #9caf88;
+  padding: 14px;
+  border-radius: 8px;
+  min-height: 64px;
+  font-family: monospace;
+  font-size: 1.15rem;
+  word-wrap: break-word;
+  margin-bottom: 12px;
+}
+
+.result-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.copy-status {
+  font-size: 0.88rem;
+  color: #3f4837;
+  font-weight: 600;
+}
+
+.steps-box {
+  max-height: 300px;
+  overflow-y: auto;
+  font-size: 0.9rem;
+}
+
+.step-item {
+  padding: 7px 10px;
+  border-bottom: 1px solid #e8ece3;
+  font-family: monospace;
+}
+
+.step-item:last-child {
+  border-bottom: none;
+}
+
+.muted {
+  color: #647157;
+}
+
+.info-card p {
+  margin-bottom: 10px;
+}
+
+.disclaimer {
+  color: #647157;
+  font-style: italic;
+}
